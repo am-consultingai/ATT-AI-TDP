@@ -6,24 +6,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  ChevronDown,
   Linkedin,
-  Mail,
   ArrowRight,
   Check,
-  X,
-  Zap,
-  Brain,
-  Bot,
-  Info,
-  Calendar,
-  Layout,
-  Terminal,
   FileText,
   BookOpen,
   Github,
   Download,
-  ExternalLink
+  ExternalLink,
+  ChevronDown,
+  Wrench,
+  Package,
+  TrendingUp,
+  ArrowDown,
 } from 'lucide-react';
 
 // --- Constants & Assets ---
@@ -37,136 +32,6 @@ const LINKEDIN_ICON = "https://github.com/israelichamberit-cmd/images/blob/main/
 const MAILTO_LINK = "mailto:office@amconsultingai.com?subject=Request%20for%20a%20tailored%20keynote/workshop&body=Hi%20AM%20Consulting%20team%2C%0A%0AI'd%20love%20to%20hop%20on%20a%20brief%20call%20to%20provide%20more%20context%20on%20my%20specific%20needs%20and%20explore%20potential%20collaboration.%0A%0ACould%20you%20please%20suggest%20three%20available%20time%20slots%20for%20a%20Zoom%20call%20sometime%20next%20week%3F%0A%0ABest%20regards%2C%0A%5BYour%20Name%5D";
 
 // --- Components ---
-
-const TypewriterHeader = () => {
-  const words = ['Orchestrating', 'Building', 'Automating'];
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [reverse, setReverse] = useState(false);
-  const [blink, setBlink] = useState(true);
-
-  // Typewriter effect
-  useEffect(() => {
-    if (subIndex === words[index].length + 1 && !reverse) {
-      const wait = setTimeout(() => setReverse(true), 1500);
-      return () => clearTimeout(wait);
-    }
-
-    if (subIndex === 0 && reverse) {
-      setReverse(false);
-      setIndex((prev) => (prev + 1) % words.length);
-      return;
-    }
-
-    const timeout = setTimeout(() => {
-      setSubIndex((prev) => prev + (reverse ? -1 : 1));
-    }, reverse ? 40 : 100);
-
-    return () => clearTimeout(timeout);
-  }, [subIndex, index, reverse]);
-
-  // Cursor blink
-  useEffect(() => {
-    const timeout2 = setTimeout(() => {
-      setBlink((prev) => !prev);
-    }, 500);
-    return () => clearTimeout(timeout2);
-  }, [blink]);
-
-  return (
-    <div className="min-h-[2.4em] md:min-h-[2.8em] mb-8">
-      <motion.h1 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="text-[clamp(2.4rem,6vw,4.5rem)] font-extrabold leading-[1.1] text-white"
-      >
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-slate-500">
-          Stop Prompting.
-        </span>
-        <br />
-        <div className="inline-flex items-baseline">
-          <span className="whitespace-nowrap">Start&nbsp;</span>
-          <div className="relative inline-block">
-            {/* Invisibly render the longest word to reserve space and prevent "dancing" */}
-            <span className="opacity-0 pointer-events-none select-none" aria-hidden="true">
-              Orchestrating
-            </span>
-            <div className="absolute left-0 top-0 flex items-baseline">
-              <span className="bg-gradient-to-r from-accent-blue to-accent-indigo bg-clip-text text-transparent whitespace-nowrap">
-                {words[index].substring(0, subIndex)}
-              </span>
-              <span className={`${blink ? 'opacity-100' : 'opacity-0'} text-accent-blue ml-1 inline-block w-[3px] h-[0.8em] bg-accent-blue transition-opacity duration-100`}></span>
-            </div>
-          </div>
-        </div>
-      </motion.h1>
-    </div>
-  );
-};
-
-const WorkshopCountdown = () => {
-  const [timeLeft, setTimeLeft] = useState<{days: number, hours: number, minutes: number, seconds: number}>({days: 0, hours: 0, minutes: 0, seconds: 0});
-
-  useEffect(() => {
-    // Workshop starts: May 6, 2026 09:30 AM Israel Time (UTC+3)
-    const targetDate = new Date("2026-05-06T09:30:00+03:00").getTime();
-
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
-
-      if (distance < 0) {
-        clearInterval(interval);
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      setTimeLeft({ days, hours, minutes, seconds });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const format = (n: number) => n.toString().padStart(2, '0');
-
-  return (
-    <div className="flex items-center gap-4 px-6 py-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
-      <div className="flex items-center gap-4 font-mono">
-        <div className="flex flex-col items-center">
-          <span className="text-3xl font-black text-white lining-nums">{format(timeLeft.days)}</span>
-          <span className="text-[8px] uppercase tracking-widest text-slate-500 font-bold">Days</span>
-        </div>
-        <span className="text-white/20 text-2xl font-light mb-4">:</span>
-        <div className="flex flex-col items-center">
-          <span className="text-3xl font-black text-white lining-nums">{format(timeLeft.hours)}</span>
-          <span className="text-[8px] uppercase tracking-widest text-slate-500 font-bold">Hrs</span>
-        </div>
-        <span className="text-white/20 text-2xl font-light mb-4">:</span>
-        <div className="flex flex-col items-center">
-          <span className="text-3xl font-black text-white lining-nums">{format(timeLeft.minutes)}</span>
-          <span className="text-[8px] uppercase tracking-widest text-slate-500 font-bold">Min</span>
-        </div>
-        <span className="text-accent-blue/40 text-2xl font-light mb-4">:</span>
-        <div className="flex flex-col items-center">
-          <span className="text-3xl font-black text-accent-blue lining-nums">{format(timeLeft.seconds)}</span>
-          <span className="text-[8px] uppercase tracking-widest text-accent-blue font-bold">Sec</span>
-        </div>
-      </div>
-      <div className="ml-4 pl-6 border-l border-white/10 flex flex-col justify-center">
-        <span className="text-[9px] font-black text-white/40 uppercase tracking-[0.2em] font-mono mb-1">Kickoff</span>
-        <div className="flex items-center gap-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-accent-blue animate-pulse"></div>
-          <span className="text-[11px] text-accent-blue font-bold font-mono uppercase">Live</span>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const CanvasAnimation = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -256,18 +121,18 @@ const Navbar = () => {
           </div>
         </div>
         
-        <div className="hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-400">
-          <a href="#challenge" className="hover:text-white transition-colors">The Challenge</a>
-          <a href="#shifts" className="hover:text-white transition-colors">What Changes</a>
-          <a href="#syllabus" className="hover:text-white transition-colors">Syllabus</a>
+        <div className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#findings" className="hover:text-white transition-colors">Findings</a>
+          <a href="#mapping" className="hover:text-white transition-colors">How it maps</a>
+          <a href="#tracks" className="hover:text-white transition-colors">Tracks</a>
+          <a href="#logistics" className="hover:text-white transition-colors">Logistics</a>
           <a href="#materials" className="hover:text-white transition-colors">Materials</a>
-          <a href="#who" className="hover:text-white transition-colors">Who It's For</a>
           <a href="#about" className="hover:text-white transition-colors">Instructor</a>
-          <a 
+          <a
             href={MAILTO_LINK}
             className="bg-white text-bg-deep px-4 py-2 rounded-lg font-bold transition-all flex items-center gap-2 group shadow-lg shadow-white/5 active:scale-95"
           >
-            Request Training <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            Book a call <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
         </div>
       </div>
@@ -275,421 +140,1158 @@ const Navbar = () => {
   );
 };
 
-const Hero = () => {
-  return (
-    <section className="min-h-screen relative overflow-hidden flex flex-col md:flex-row pt-[62px]">
-      <div className="flex-1 relative flex flex-col justify-center px-6 md:px-12 py-12 z-10">
-        <CanvasAnimation />
-        
-        <div className="max-w-2xl relative z-20">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-wrap items-center gap-3 mb-8"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-[10px] font-bold tracking-widest uppercase font-mono">
-              Two-Day Intensive · May 6–7, 2026 · VS Code
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/5 border border-white/10 text-white/50 text-[10px] font-bold tracking-widest uppercase font-mono">
-              <Check className="w-3 h-3 text-accent-blue" />
-              Designed for AT&T Project Managers
-            </div>
-          </motion.div>
-          
-          <TypewriterHeader />
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg md:text-xl text-slate-400 max-w-xl mb-10 leading-relaxed"
-          >
-            You've moved past basic AI chat. Now build the infrastructure that runs your project delivery — autonomously.
-          </motion.p>
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 mb-12"
-          >
-            <a 
-              href={MAILTO_LINK}
-              className="bg-white text-bg-deep px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-xl shadow-white/5 group active:scale-95"
-            >
-              Request your training now!! <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a 
-              href="#syllabus"
-              className="bg-white/5 hover:bg-white/10 border border-white/10 backdrop-blur-md text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center transition-all"
-            >
-              See the full syllabus
-            </a>
-          </motion.div>
+const HERO_STATS = [
+  { value: "2", unit: "days", note: "One per track" },
+  { value: "12–20", unit: "per cohort", note: "Tight enough for hands-on" },
+  { value: "70%", unit: "hands-on", note: "Real exercises, not slides" },
+  { value: "2", unit: "tracks", note: "Juniors + their mentors" },
+];
 
-          {/* Date Chips & Countdown */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-col gap-10"
+const Hero = () => (
+  <section className="min-h-[88vh] relative overflow-hidden flex flex-col md:flex-row pt-[62px]">
+    <div className="flex-1 relative flex flex-col justify-center px-6 md:px-12 py-16 z-10">
+      <CanvasAnimation />
+
+      <div className="max-w-2xl relative z-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-wrap items-center gap-2 mb-8"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-accent-blue/10 border border-accent-blue/20 text-accent-blue text-xs font-bold tracking-widest uppercase font-mono">
+            Workshop Brief · For L&D
+          </div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-white/5 border border-white/10 text-slate-300 text-xs font-bold tracking-widest uppercase font-mono">
+            AT&T Internal
+          </div>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-[clamp(2.4rem,5.2vw,4rem)] font-extrabold leading-[1.08] text-white mb-6"
+        >
+          Turn GitHub&nbsp;Copilot from a hidden risk into a{' '}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-blue to-accent-indigo">
+            deliberate engineering practice.
+          </span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="text-lg md:text-xl text-slate-300 max-w-xl mb-10 leading-relaxed"
+        >
+          A two-day, two-track workshop designed for the concerns your engineering teams have already raised: juniors shipping code they can't explain, mentors drowning in AI-noisy reviews, no shared standard for safe Copilot use.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="flex flex-col sm:flex-row gap-3 mb-12"
+        >
+          <a
+            href={MAILTO_LINK}
+            className="bg-white text-bg-deep px-7 py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-xl shadow-white/10 hover:shadow-white/20 group active:scale-95"
           >
-            <div className="flex items-center gap-8">
-              <div className="flex flex-col items-center">
-                <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1">Wednesday</span>
-                <span className="text-4xl font-extrabold text-white">6</span>
-                <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">May 2026</span>
-              </div>
-              <ArrowRight className="w-6 h-6 text-white/10 hidden sm:block" />
-              <div className="flex flex-col items-center">
-                <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mb-1">Thursday</span>
-                <span className="text-4xl font-extrabold text-white">7</span>
-                <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">May 2026</span>
-              </div>
+            Book a scoping call <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </a>
+          <a
+            href="#findings"
+            className="bg-white/5 hover:bg-white/10 border border-white/10 backdrop-blur-md text-white px-7 py-4 rounded-xl font-bold flex items-center justify-center transition-all"
+          >
+            How it maps to your team's needs
+          </a>
+        </motion.div>
+
+        {/* Stats row */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl pt-6 border-t border-white/10"
+        >
+          {HERO_STATS.map((s) => (
+            <div key={s.unit} className="flex flex-col">
+              <span className="text-2xl md:text-3xl font-extrabold text-white leading-none mb-1">{s.value}</span>
+              <span className="text-xs font-bold text-accent-blue uppercase tracking-widest font-mono mb-1">{s.unit}</span>
+              <span className="text-xs text-slate-400 leading-snug">{s.note}</span>
             </div>
-            
-          </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </div>
+
+    <div className="md:w-[42%] relative h-[320px] md:h-auto min-h-[440px]">
+      <img
+        src={STAGE_PHOTO}
+        alt="Speaker on stage"
+        className="absolute inset-0 w-full h-full object-cover grayscale opacity-60 transition-all hover:grayscale-0 hover:opacity-100 duration-1000"
+        referrerPolicy="no-referrer"
+        onError={(e) => {
+          const target = e.target as HTMLImageElement;
+          target.src = STAGE_PHOTO_FALLBACK;
+        }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-bg-deep via-bg-deep/40 to-transparent md:block hidden" />
+      <div className="absolute inset-0 bg-gradient-to-t from-bg-deep via-transparent to-transparent" />
+    </div>
+  </section>
+);
+
+type Finding = { id: string; quote: string; attribution: string; tag: string };
+
+const FINDINGS: Finding[] = [
+  {
+    id: 'verification',
+    quote: "I accepted a Copilot suggestion. It ran. I had no idea what it did until the bug report came in.",
+    attribution: "Junior backend engineer",
+    tag: "Verification gap",
+  },
+  {
+    id: 'review-overload',
+    quote: "We catch the same five AI-introduced mistakes in PR after PR.",
+    attribution: "Staff engineer",
+    tag: "Review overload",
+  },
+  {
+    id: 'hollow',
+    quote: "I can't tell anymore which of my juniors actually understands the code they ship.",
+    attribution: "Engineering manager",
+    tag: "Hollow understanding",
+  },
+  {
+    id: 'compliance',
+    quote: "We have no team policy on what's safe to paste into Copilot Chat.",
+    attribution: "Security partner",
+    tag: "Compliance gap",
+  },
+  {
+    id: 'mentor-bandwidth',
+    quote: "Our mentors are drowning in review. There's no time left to actually mentor.",
+    attribution: "Head of engineering",
+    tag: "Mentor bandwidth",
+  },
+  {
+    id: 'skill-growth',
+    quote: "Junior velocity is up. Junior skill growth isn't.",
+    attribution: "L&D partner",
+    tag: "Learning velocity",
+  },
+];
+
+const buildSummaryMailto = (
+  selectedFindings: Finding[],
+  selectedMappings: Mapping[],
+  trackRec: string,
+) => {
+  const subject = `AI-assisted engineering workshop — addressing our team's findings`;
+  const lines: string[] = [
+    `Hi,`,
+    ``,
+    `Based on what we've been hearing from engineering teams, I'd like us to consider the AI-Assisted Engineering workshop for AT&T juniors and their mentors.`,
+    ``,
+    `Specific concerns this workshop addresses:`,
+    ...selectedFindings.map((f) => `  • "${f.quote}" — ${f.attribution}`),
+    ``,
+    `What participants will do:`,
+    ...selectedMappings.map((m) => `  • ${m.activity}`),
+    ``,
+    `What we'd see in week 1:`,
+    ...selectedMappings.map((m) => `  • ${m.behaviorChange}`),
+    ``,
+    `Recommendation: ${trackRec}.`,
+    ``,
+    `Next step is a 30-minute scoping call with the workshop facilitator to confirm fit, tailor exercises to our repos, and propose dates.`,
+    ``,
+    `Thanks,`,
+    `[Your name]`,
+  ];
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+};
+
+const Findings = () => {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+
+  const toggle = (id: string) => {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const scrollToSummary = () => {
+    document.getElementById('summary-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const selectedFindings = FINDINGS.filter((f) => selected.has(f.id));
+  const selectedMappings = MAPPING.filter((m) => selected.has(m.id));
+  const tracks = new Set(selectedMappings.map((m) => m.track));
+  const trackRec =
+    tracks.has('Both') || (tracks.has('Junior') && tracks.has('Mentor'))
+      ? 'Both tracks'
+      : tracks.has('Junior')
+      ? 'Junior Track'
+      : tracks.has('Mentor')
+      ? 'Mentor Track'
+      : '';
+
+  return (
+    <section id="findings" className="py-24 px-6 relative scroll-mt-[62px]">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 font-mono mb-4">1 · What L&D is hearing</div>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">Sound familiar?</h2>
+          <p className="text-lg text-slate-300 leading-relaxed">
+            The voices below come up in nearly every engineering-team survey since Copilot rolled out.{' '}
+            <span className="text-white font-semibold">Tap any quote that matches your team</span> — a tailored workshop response builds live <span className="hidden lg:inline">on the right</span><span className="lg:hidden">below</span>.
+          </p>
+        </div>
+
+        {/* Side-by-side: cards on left, live summary on right */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
+          {/* LEFT — Selectable quote cards */}
+          <div className="flex flex-col gap-3">
+            {FINDINGS.map((f) => {
+              const isOn = selected.has(f.id);
+              return (
+                <motion.button
+                  key={f.id}
+                  onClick={() => toggle(f.id)}
+                  aria-pressed={isOn}
+                  whileTap={{ scale: 0.98 }}
+                  className={`group text-left rounded-xl p-4 border transition-all ${
+                    isOn
+                      ? 'bg-accent-blue/[0.10] border-accent-blue ring-1 ring-accent-blue/40 shadow-lg shadow-accent-blue/10'
+                      : 'bg-white/5 border-white/10 hover:border-white/30 hover:bg-white/[0.07]'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <div
+                      className={`w-6 h-6 rounded-md border-2 flex items-center justify-center flex-shrink-0 mt-0.5 transition-all ${
+                        isOn
+                          ? 'bg-accent-blue border-accent-blue'
+                          : 'border-white/30 group-hover:border-white/60'
+                      }`}
+                    >
+                      {isOn && (
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: 'spring', stiffness: 500, damping: 20 }}
+                        >
+                          <Check className="w-3.5 h-3.5 text-white" />
+                        </motion.div>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <blockquote className="text-[15px] text-slate-100 leading-relaxed mb-2">
+                        {f.quote}
+                      </blockquote>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                        <span className="text-slate-400">— {f.attribution}</span>
+                        <span className="text-white/20">·</span>
+                        <span className="font-bold text-accent-blue uppercase tracking-wider font-mono">{f.tag}</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {/* RIGHT — Sticky live summary panel */}
+          <aside id="summary-panel" className="lg:sticky lg:top-[78px] lg:self-start scroll-mt-[80px]">
+            <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-accent-blue/[0.08] via-bg-deep/80 to-accent-indigo/[0.08] backdrop-blur-md overflow-hidden flex flex-col">
+              {/* Header */}
+              <div className="p-5 border-b border-white/10 bg-white/[0.02]">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.3em] text-accent-blue font-mono mb-1.5">Your tailored summary</div>
+                    <motion.h3
+                      key={trackRec || 'empty'}
+                      initial={{ opacity: 0, y: -4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="text-xl md:text-2xl font-bold text-white leading-tight"
+                    >
+                      {selected.size === 0 ? 'Build your summary' : trackRec || 'Building…'}
+                    </motion.h3>
+                    <p className="text-xs text-slate-400 mt-1">
+                      {selected.size === 0
+                        ? `Tap a quote to begin · ${FINDINGS.length} available`
+                        : `${selected.size} of ${FINDINGS.length} findings matched`}
+                    </p>
+                  </div>
+                  <AnimatePresence>
+                    {selected.size > 0 && (
+                      <motion.button
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        onClick={() => setSelected(new Set())}
+                        className="text-xs text-slate-400 hover:text-white px-2.5 py-1 rounded-md border border-white/10 hover:bg-white/5 transition-all flex-shrink-0"
+                      >
+                        Clear
+                      </motion.button>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              {/* Items list */}
+              <div className="p-5 lg:max-h-[calc(100vh-340px)] lg:overflow-y-auto min-h-[260px]">
+                {selected.size === 0 ? (
+                  <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center gap-3 py-6">
+                    <motion.div
+                      animate={{ y: [0, -6, 0] }}
+                      transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="w-14 h-14 rounded-2xl border-2 border-dashed border-white/15 flex items-center justify-center"
+                    >
+                      <ArrowRight className="w-5 h-5 text-white/30 -scale-x-100 hidden lg:block" />
+                      <ArrowDown className="w-5 h-5 text-white/30 lg:hidden" />
+                    </motion.div>
+                    <p className="text-sm text-slate-400 max-w-[16rem] leading-relaxed">
+                      Tap a quote <span className="lg:inline hidden">on the left</span><span className="lg:hidden">above</span>. Each one adds a workshop response here in real time.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {selectedFindings.map((f) => {
+                        const m = MAPPING.find((mm) => mm.id === f.id)!;
+                        return (
+                          <motion.div
+                            key={f.id}
+                            layout
+                            initial={{ opacity: 0, x: 24, scale: 0.96 }}
+                            animate={{ opacity: 1, x: 0, scale: 1 }}
+                            exit={{ opacity: 0, x: -16, scale: 0.96 }}
+                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                            className="rounded-xl p-4 bg-white/[0.04] border border-white/10"
+                          >
+                            <div className="flex items-center gap-2 mb-2">
+                              <div className="w-5 h-5 rounded-full bg-accent-blue flex items-center justify-center flex-shrink-0">
+                                <Check className="w-3 h-3 text-white" />
+                              </div>
+                              <span className="text-[10px] font-bold text-accent-blue uppercase tracking-[0.18em] font-mono">{f.tag}</span>
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono ml-auto">{m.track}</span>
+                            </div>
+                            <p className="text-sm text-slate-200 leading-relaxed mb-1.5">
+                              <span className="text-slate-500">Workshop will: </span>{m.activity}
+                            </p>
+                            <p className="text-sm text-white leading-relaxed flex items-start gap-1.5 font-medium">
+                              <ArrowRight className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-accent-indigo" />
+                              <span>{m.behaviorChange}</span>
+                            </p>
+                          </motion.div>
+                        );
+                      })}
+                    </AnimatePresence>
+                  </div>
+                )}
+              </div>
+
+              {/* Footer / CTA */}
+              <AnimatePresence>
+                {selected.size > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="border-t border-white/10 bg-white/[0.02]"
+                  >
+                    <div className="p-5">
+                      <a
+                        href={buildSummaryMailto(selectedFindings, selectedMappings, trackRec)}
+                        className="bg-white text-bg-deep w-full px-5 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-white/10 hover:shadow-white/25 active:scale-95"
+                      >
+                        Email this summary <ArrowRight className="w-4 h-4" />
+                      </a>
+                      <p className="text-[11px] text-slate-400 mt-2 text-center">
+                        Share with stakeholders before the scoping call.
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </aside>
         </div>
       </div>
 
-      <div className="md:w-[45%] relative h-[400px] md:h-auto min-h-[500px]">
-        <img 
-          src={STAGE_PHOTO} 
-          alt="Speaker on stage" 
-          className="absolute inset-0 w-full h-full object-cover grayscale opacity-60 transition-all hover:grayscale-0 hover:opacity-100 duration-1000" 
-          referrerPolicy="no-referrer"
-          onError={(e) => {
-            const target = e.target as HTMLImageElement;
-            target.src = STAGE_PHOTO_FALLBACK;
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-bg-deep via-bg-deep/40 to-transparent md:block hidden" />
-        <div className="absolute inset-0 bg-gradient-to-t from-bg-deep via-transparent to-transparent" />
+      {/* Mobile-only floating pill — desktop has the visible side panel instead */}
+      <AnimatePresence>
+        {selected.size > 0 && (
+          <motion.div
+            initial={{ y: 100, opacity: 0, scale: 0.9 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 100, opacity: 0, scale: 0.9 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 px-4 max-w-[calc(100vw-2rem)] lg:hidden"
+          >
+            <button
+              onClick={scrollToSummary}
+              className="bg-white text-bg-deep pl-2 pr-5 py-2 rounded-full font-bold shadow-2xl shadow-black/40 flex items-center gap-3 group hover:scale-105 active:scale-95 transition-transform"
+            >
+              <motion.span
+                key={selected.size}
+                initial={{ scale: 0.6 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 18 }}
+                className="bg-accent-blue text-white w-9 h-9 rounded-full flex items-center justify-center text-base font-extrabold"
+              >
+                {selected.size}
+              </motion.span>
+              <span className="text-sm sm:text-base">
+                {selected.size === 1 ? 'finding' : 'findings'} selected
+              </span>
+              <span className="hidden sm:inline text-slate-400">·</span>
+              <span className="hidden sm:inline text-sm font-bold">See your summary</span>
+              <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
+
+type TrackTag = 'Junior' | 'Mentor' | 'Both';
+type Mapping = {
+  id: string;
+  finding: string;
+  track: TrackTag;
+  activity: string;
+  behaviorChange: string;
+};
+
+const MAPPING: Mapping[] = [
+  {
+    id: 'verification',
+    finding: "Juniors accept code they can't explain",
+    track: 'Junior',
+    activity: "Review a Copilot-generated PR seeded with bugs. Find each one. Explain it back.",
+    behaviorChange: "Juniors slow down before accepting. Can answer 'why this?' in standup.",
+  },
+  {
+    id: 'review-overload',
+    finding: "Same AI bugs surface in PR after PR",
+    track: 'Mentor',
+    activity: "Build lint rules, pre-commit hooks, and CI checks for hallucinated imports, secrets, and unsafe patterns.",
+    behaviorChange: "The class of bugs gets caught automatically — before it ever reaches review.",
+  },
+  {
+    id: 'hollow',
+    finding: "Mentors can't tell who actually understands the code",
+    track: 'Junior',
+    activity: "Pair drills defending AI-assisted PRs to a partner playing devil's-advocate reviewer.",
+    behaviorChange: "Standup answers shift from 'Copilot wrote it' to 'I chose this because…'",
+  },
+  {
+    id: 'compliance',
+    finding: "No team policy on what's safe to paste into Chat",
+    track: 'Junior',
+    activity: "Work through sanitized AT&T-style scenarios: what to paste, what not, why.",
+    behaviorChange: "A team-shared do/don't sheet, applied consistently across the cohort.",
+  },
+  {
+    id: 'mentor-bandwidth',
+    finding: "Mentors drowning in AI-noisy review",
+    track: 'Mentor',
+    activity: "Configure Copilot at the repo level so suggestions already follow team conventions.",
+    behaviorChange: "Reviewer becomes the last line of defense, not the first.",
+  },
+  {
+    id: 'skill-growth',
+    finding: "Junior velocity up, junior skill growth not",
+    track: 'Both',
+    activity: "Both tracks contribute to one shared playbook: PR template, AI disclosure, checklist, lint rules — enforced in CI.",
+    behaviorChange: "One bar for AI-assisted code at AT&T. Review becomes a learning loop.",
+  },
+];
+
+type FilterKey = 'All' | TrackTag;
+const FILTER_OPTIONS: FilterKey[] = ['All', 'Junior', 'Mentor', 'Both'];
+
+const FindingsMap = () => {
+  const [filter, setFilter] = useState<FilterKey>('All');
+  const rows = filter === 'All' ? MAPPING : MAPPING.filter((m) => m.track === filter);
+
+  return (
+    <section id="mapping" className="py-24 px-6 relative bg-white/[0.02] scroll-mt-[62px]">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 font-mono mb-4">2 · How the workshop addresses each</div>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">From survey finding to measurable behavior change.</h2>
+          <p className="text-lg text-slate-300 leading-relaxed">
+            The full reference. One row per finding: which track addresses it, what participants will actually do, and what you'll see in PRs and review the week after.
+          </p>
+        </div>
+
+        {/* Sticky filter + header row */}
+        <div className="sticky top-[62px] z-30 -mx-6 px-6 pt-3 pb-2 bg-bg-deep/95 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/20">
+          {/* Filter chips */}
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em] font-mono mr-2">Filter by track:</span>
+            {FILTER_OPTIONS.map((opt) => {
+              const isActive = filter === opt;
+              const activeClass =
+                opt === 'Junior'
+                  ? 'bg-accent-blue text-white border-accent-blue'
+                  : opt === 'Mentor'
+                  ? 'bg-accent-indigo text-white border-accent-indigo'
+                  : opt === 'Both'
+                  ? 'bg-white text-bg-deep border-white'
+                  : 'bg-white/15 text-white border-white/30';
+              return (
+                <button
+                  key={opt}
+                  onClick={() => setFilter(opt)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest font-mono border transition-all ${
+                    isActive ? activeClass : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+            <span className="ml-auto text-xs text-slate-400 font-mono">
+              {rows.length} of {MAPPING.length} {rows.length === 1 ? 'row' : 'rows'}
+            </span>
+          </div>
+
+          {/* Column header row - desktop */}
+          <div className="hidden lg:grid grid-cols-[1.2fr_0.55fr_1.6fr_1.6fr] gap-4 px-3 py-2">
+            <div className="text-xs font-bold text-slate-300 uppercase tracking-[0.2em] font-mono">Survey finding</div>
+            <div className="text-xs font-bold text-slate-300 uppercase tracking-[0.2em] font-mono">Track</div>
+            <div className="text-xs font-bold text-slate-300 uppercase tracking-[0.2em] font-mono">Participants will…</div>
+            <div className="text-xs font-bold text-slate-300 uppercase tracking-[0.2em] font-mono">Behavior change in week 1</div>
+          </div>
+        </div>
+
+        <div className="space-y-3 mt-4">
+          <AnimatePresence mode="popLayout">
+            {rows.map((m) => {
+              const trackPill =
+                m.track === 'Junior'
+                  ? 'text-accent-blue bg-accent-blue/10 border-accent-blue/30'
+                  : m.track === 'Mentor'
+                  ? 'text-accent-indigo bg-accent-indigo/10 border-accent-indigo/30'
+                  : 'text-white bg-white/10 border-white/30';
+              return (
+                <motion.div
+                  key={m.id}
+                  layout
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2 }}
+                  className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 lg:p-6 hover:border-white/20 transition-colors"
+                >
+                  <div className="lg:grid lg:grid-cols-[1.2fr_0.55fr_1.6fr_1.6fr] lg:gap-4 lg:items-start space-y-3 lg:space-y-0">
+                    <div className="font-bold text-white text-base leading-snug">{m.finding}</div>
+                    <div>
+                      <span className={`inline-block px-3 py-1 rounded-md text-xs font-bold border ${trackPill} font-mono uppercase tracking-widest`}>
+                        {m.track}
+                      </span>
+                    </div>
+                    <div className="lg:pr-4">
+                      <div className="text-[11px] lg:hidden font-bold text-slate-400 uppercase tracking-widest font-mono mb-1">Participants will</div>
+                      <p className="text-base text-slate-200 leading-relaxed">{m.activity}</p>
+                    </div>
+                    <div>
+                      <div className="text-[11px] lg:hidden font-bold text-slate-400 uppercase tracking-widest font-mono mb-1">Behavior change</div>
+                      <p className="text-base text-white leading-relaxed font-medium">{m.behaviorChange}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );
 };
 
-const PainPoints = () => {
-  const points = [
-    {
-      emoji: "🔋",
-      title: "Your AI runs out of gas mid-month",
-      text: "Token exhaustion cuts your automated tools off before the sprint ends. You're manually compensating instead of staying automated."
-    },
-    {
-      emoji: "🔁",
-      title: "You re-explain the same logic every session",
-      text: "Your reporting standards, UI preferences, and project logic vanish between sessions. Re-guiding the AI burns hours you don't have."
-    },
-    {
-      emoji: "🖱️",
-      title: "You're a user — not yet a builder",
-      text: "You know there's a gap between \"I use AI\" and \"I build AI infrastructure.\" This workshop is exactly that on-ramp — with a working tool delivered on Day 2."
-    }
-  ];
+type TrackKey = 'junior' | 'mentor';
+type TrackSummary = {
+  id: TrackKey;
+  label: string;
+  icon: string;
+  accent: 'blue' | 'indigo';
+  forWho: string;
+  whatTheyDo: string[];
+  whatTheyLeaveWith: string[];
+  behaviorChange: string[];
+};
+
+const TRACK_SUMMARIES: TrackSummary[] = [
+  {
+    id: 'junior',
+    label: "Junior Track",
+    icon: "JR",
+    accent: 'blue',
+    forWho: "Engineers 0–3 years who use Copilot daily.",
+    whatTheyDo: [
+      "Review a real Copilot-generated PR full of seeded bugs — find them all and explain why.",
+      "Spot security-risky AI suggestions in sanitized AT&T-style code samples.",
+      "Defend an AI-assisted PR to a partner playing reviewer.",
+    ],
+    whatTheyLeaveWith: [
+      "A printed verification checklist kept at the desk.",
+      "The habit of reading every Copilot suggestion before accepting it.",
+      "The vocabulary to own every line in code review.",
+    ],
+    behaviorChange: [
+      "PRs arrive with self-review notes answering 'why' questions in advance.",
+      "Reviewer pushback drops measurably.",
+      "Standup answers shift from 'Copilot wrote it' to 'I chose this because…'",
+    ],
+  },
+  {
+    id: 'mentor',
+    label: "Mentor Track",
+    icon: "SR",
+    accent: 'indigo',
+    forWho: "Tech leads, staff engineers, and senior+ ICs who review junior code daily.",
+    whatTheyDo: [
+      "Write a real .github/copilot-instructions.md for one of their repos.",
+      "Add lint rules and CI checks that catch the most common Copilot mistakes.",
+      "Stand up a small MCP server that exposes internal context to Copilot.",
+    ],
+    whatTheyLeaveWith: [
+      "A configured repo: Copilot instructions, prompt files, lint rules, and CI gates — checked in.",
+      "A starter MCP server ready to extend with internal docs and APIs.",
+      "A PR template with AI disclosure, ready to roll out team-wide.",
+    ],
+    behaviorChange: [
+      "The class of AI mistakes you saw weekly stops appearing.",
+      "Junior Copilot suggestions arrive already aligned to team conventions.",
+      "Review time per junior PR drops; mentoring time goes up.",
+    ],
+  },
+];
+
+type JuniorBug = { n: number; title: string; explain: string };
+
+const JUNIOR_CODE_LINES: Array<{ text: string; bug?: number }> = [
+  { text: "def monthly_revenue(subscribers, plans):" },
+  { text: "    total = 0" },
+  { text: "    for sub in subscribers:", bug: 1 },
+  { text: "        plan = plans.find(sub.plan_id)", bug: 2 },
+  { text: "        if plan.active:", bug: 3 },
+  { text: "            total += plan.monthly_price * sub.discount_factor", bug: 4 },
+  { text: "    return total" },
+];
+
+const JUNIOR_BUGS: JuniorBug[] = [
+  {
+    n: 1,
+    title: "Includes cancelled subscribers",
+    explain: "`subscribers` likely contains cancelled accounts. Real monthly revenue should filter to currently-active subscribers first — or this number is inflated.",
+  },
+  {
+    n: 2,
+    title: "Hallucinated method",
+    explain: "Python `list` has no `.find()`. Copilot invented it from another language. Should be a dict lookup or `next(p for p in plans if p.id == sub.plan_id)`.",
+  },
+  {
+    n: 3,
+    title: "Crashes when plan is missing",
+    explain: "If line 4 returns nothing for an unknown plan_id, `plan` becomes None — and `None.active` raises AttributeError. Needs a None check.",
+  },
+  {
+    n: 4,
+    title: "Hallucinated field",
+    explain: "The subscriber model has no `discount_factor`. Copilot invented a plausible-looking field name. Real discounts likely come from a separate billing service.",
+  },
+];
+
+const JuniorSampleExercise = () => {
+  const [revealed, setRevealed] = useState<Set<number>>(new Set());
+  const toggle = (n: number) =>
+    setRevealed((prev) => {
+      const next = new Set(prev);
+      if (next.has(n)) next.delete(n);
+      else next.add(n);
+      return next;
+    });
 
   return (
-    <section id="challenge" className="py-24 px-6 relative">
-      <div className="max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-16">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-8 h-8 rounded-full border border-accent-blue/50 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-              <div className="w-2 h-2 rounded-full bg-accent-blue"></div>
-            </div>
-            <h2 className="text-xl font-bold uppercase tracking-widest text-accent-blue font-mono">The Challenge</h2>
-          </div>
-          <h3 className="text-4xl font-bold text-white mb-4">
-            Do You Recognize This?
-          </h3>
-          <p className="text-lg text-slate-400">The high-performance PM threshold is shifting. Are you still manually prompting while the engine stalls?</p>
-        </div>
+    <div className="bg-white/[0.04] border border-accent-blue/30 rounded-3xl p-7 lg:p-10">
+      <div className="text-xs font-bold text-accent-blue uppercase tracking-widest font-mono mb-3">Junior Track · Module 1 · Day 1</div>
+      <h3 className="text-2xl font-bold text-white mb-3 leading-tight">Spot what's wrong with this Copilot suggestion.</h3>
+      <p className="text-base text-slate-300 mb-6 leading-relaxed">
+        Copilot generated this function for <em>"compute monthly subscriber revenue."</em> It runs without errors — but it's wrong in four different ways. Click each numbered marker to reveal what your juniors will learn to catch.
+      </p>
 
-        <div className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-8 -mx-6 px-6">
-          {points.map((point, i) => (
-            <div 
-              key={i} 
-              className="flex-shrink-0 w-[330px] md:w-[380px] snap-start bg-white/5 border border-white/10 backdrop-blur-md p-8 rounded-2xl group hover:border-white/20 transition-all"
-            >
-              <div className="text-4xl mb-6">{point.emoji}</div>
-              <h3 className="text-xl font-bold text-white mb-4">{point.title}</h3>
-              <p className="text-slate-400 leading-relaxed text-sm">{point.text}</p>
+      <div className="bg-[#0a0d12] border border-white/10 rounded-xl overflow-hidden">
+        <div className="flex items-center gap-2 px-4 py-2 border-b border-white/10 bg-white/[0.02]">
+          <div className="flex gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-400/60" />
+            <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/60" />
+            <div className="w-2.5 h-2.5 rounded-full bg-green-400/60" />
+          </div>
+          <span className="text-xs text-slate-400 font-mono ml-2">billing/revenue.py</span>
+        </div>
+        <div className="p-5 font-mono text-sm overflow-x-auto">
+          {JUNIOR_CODE_LINES.map((line, i) => (
+            <div key={i} className="flex items-center gap-4 min-h-[1.75rem]">
+              <code className="text-slate-100 whitespace-pre flex-1">{line.text}</code>
+              {line.bug && (
+                <button
+                  onClick={() => toggle(line.bug!)}
+                  className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all flex-shrink-0 ${
+                    revealed.has(line.bug)
+                      ? 'bg-accent-blue text-white'
+                      : 'bg-accent-blue/15 text-accent-blue border border-accent-blue/40 hover:bg-accent-blue/30 animate-pulse'
+                  }`}
+                  aria-label={`Reveal issue ${line.bug}`}
+                >
+                  {line.bug}
+                </button>
+              )}
             </div>
           ))}
         </div>
-        
-        <div className="mt-4 flex items-center justify-center gap-2 text-slate-500 text-xs animate-pulse font-mono uppercase tracking-tighter">
-          <ArrowRight className="w-3 h-3" /> Scroll to see all
-        </div>
       </div>
-    </section>
+
+      <div className="mt-5 space-y-3">
+        <AnimatePresence>
+          {JUNIOR_BUGS.filter((b) => revealed.has(b.n)).map((bug) => (
+            <motion.div
+              key={bug.n}
+              initial={{ opacity: 0, y: -8, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: 'auto' }}
+              exit={{ opacity: 0, y: -8, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="bg-accent-blue/[0.08] border border-accent-blue/30 rounded-xl p-5"
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-8 h-8 rounded-full bg-accent-blue flex items-center justify-center text-white font-bold flex-shrink-0">
+                  {bug.n}
+                </div>
+                <div>
+                  <h4 className="font-bold text-white text-base mb-1">{bug.title}</h4>
+                  <p className="text-base text-slate-200 leading-relaxed">{bug.explain}</p>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+
+      {revealed.size === JUNIOR_BUGS.length && (
+        <div className="mt-6 p-4 bg-accent-blue/10 border border-accent-blue/30 rounded-xl">
+          <p className="text-sm text-slate-200 leading-relaxed">
+            <span className="font-bold text-white">All four found.</span> In the workshop, juniors review a longer PR with a dozen seeded issues and a partner playing reviewer — by mid-afternoon, they can spot most of them in under five minutes.
+          </p>
+        </div>
+      )}
+    </div>
   );
 };
 
-const ThreeShifts = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+const MENTOR_BEFORE_CODE = `// Junior prompt: "Add an endpoint for subscriber lookup"
+// Copilot suggests:
 
-  const shifts = [
-    {
-      icon: <Zap className="w-5 h-5" />,
-      title: "Efficiency",
-      label: "The Burn Rate",
-      summary: "Solve token depletion.",
-      detail: "Master model selection and context-window optimization inside VS Code. Choose the right model for each task so complex agents run reliably through the billing cycle without manual intervention."
-    },
-    {
-      icon: <Brain className="w-5 h-5" />,
-      title: "Logic",
-      label: "Codifying Standards",
-      summary: "Persistent Skills.",
-      detail: "Transition from daily prompting to creating Persistent Skills—configurations that live inside VS Code and carry your specific logic and visual standards forward into every session."
-    },
-    {
-      icon: <Bot className="w-5 h-5" />,
-      title: "Autonomy",
-      label: "Digital PMO",
-      summary: "Architecting Engines.",
-      detail: "Day 2 puts you in the build seat. Connect live APIs inside VS Code to create an autonomous agent that reads Jira, maps roadmaps, and generates reports without manual prompts."
-    }
-  ];
+app.get('/lookup', (req, res) => {
+  const id = req.query.id;
+  const sub = db.query("SELECT * FROM subs WHERE id=" + id);
+  res.json(sub);
+});`;
+
+const MENTOR_AFTER_CODE = `// Same prompt, same Copilot.
+// With a configured copilot-instructions.md, Copilot now suggests:
+
+import { requireAuth } from '@att/middleware';
+import { subscribers } from '@att/db';
+import { wrapHandler } from '@att/api';
+
+export const lookupSubscriber = wrapHandler({
+  auth: requireAuth('subscriber:read'),
+  handler: async (req) => subscribers.byId(req.params.id),
+});`;
+
+const MENTOR_BEFORE_NOTES = [
+  "SQL injection (string concat into a raw query)",
+  "Wrong table name (`subs` not `subscribers`)",
+  "No authentication middleware",
+  "Bypasses team's standard error handler",
+];
+
+const MENTOR_AFTER_NOTES = [
+  "Uses @att/middleware (your convention)",
+  "Parameterized lookup via @att/db",
+  "Auth required by default at the wrapper level",
+  "Standard error wrapper applied",
+];
+
+const MentorSampleExercise = () => {
+  const [view, setView] = useState<'before' | 'after'>('before');
+  const isAfter = view === 'after';
 
   return (
-    <section id="shifts" className="py-24 px-6 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-12 lg:items-center">
-          <div className="lg:w-1/3">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-8 h-8 rounded-full border border-accent-indigo/50 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.3)]">
-                <div className="w-2 h-2 rounded-full bg-accent-indigo"></div>
-              </div>
-              <h2 className="text-xl font-bold uppercase tracking-widest text-accent-indigo font-mono">The Transition</h2>
-            </div>
-            <h3 className="text-4xl font-bold text-white mb-6">
-              The Three Shifts
-            </h3>
-            <p className="text-lg text-slate-400 mb-8 leading-relaxed">
-              Concrete outcomes designed to turn you from a tool-user into a tool-builder.
-            </p>
-            
-            <div className="flex flex-col gap-3">
-              {shifts.map((shift, i) => (
-                <button
-                  key={i}
-                  onMouseEnter={() => setActiveIndex(i)}
-                  onClick={() => setActiveIndex(i)}
-                  className={`group flex items-center gap-4 p-4 rounded-xl transition-all border ${activeIndex === i ? 'bg-white border-white text-bg-deep shadow-xl' : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'}`}
-                >
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-all ${activeIndex === i ? 'bg-bg-deep text-white' : 'bg-white/5 text-slate-500 group-hover:text-white'}`}>
-                    {shift.icon}
-                  </div>
-                  <div className="text-left">
-                    <div className="text-xs font-bold uppercase tracking-wider opacity-60">{shift.title}</div>
-                    <div className="font-extrabold">{shift.label}</div>
-                  </div>
-                  <ArrowRight className={`w-4 h-4 ml-auto transition-transform ${activeIndex === i ? 'translate-x-0 opacity-100' : '-translate-x-2 opacity-0'}`} />
-                </button>
-              ))}
-            </div>
-          </div>
+    <div className="bg-white/[0.04] border border-accent-indigo/30 rounded-3xl p-7 lg:p-10">
+      <div className="text-xs font-bold text-accent-indigo uppercase tracking-widest font-mono mb-3">Mentor Track · Module 1 · Day 1</div>
+      <h3 className="text-2xl font-bold text-white mb-3 leading-tight">The difference one config file makes.</h3>
+      <p className="text-base text-slate-300 mb-6 leading-relaxed">
+        Same junior. Same Copilot. Same prompt. The only difference: whether the repo has a configured <code className="text-accent-indigo font-mono text-sm bg-white/5 px-1.5 py-0.5 rounded">.github/copilot-instructions.md</code>. Toggle to compare.
+      </p>
 
-          <div className="lg:w-2/3 relative">
-            <div className="aspect-[16/9] lg:aspect-video bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-10 flex flex-col justify-center relative overflow-hidden group min-h-[320px]">
-              {/* Animated background elements */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-accent-indigo/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-              
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeIndex}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3 }}
-                  className="relative z-10"
-                >
-                  <div className="flex items-center gap-4 mb-6">
-                    <span className="text-[10px] font-black text-accent-indigo uppercase tracking-[0.3em] font-mono">Context & Detail</span>
-                    <div className="h-px flex-1 bg-white/10" />
-                  </div>
-                  <h4 className="text-3xl font-extrabold text-white mb-4">{shifts[activeIndex].summary}</h4>
-                  <p className="text-xl text-slate-300 leading-relaxed max-w-xl">
-                    {shifts[activeIndex].detail}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Decorative line */}
-              <div className="absolute bottom-10 left-10 right-10 h-1 bg-white/5 rounded-full overflow-hidden">
-                <motion.div 
-                  className="h-full bg-accent-indigo"
-                  initial={false}
-                  animate={{ width: `${((activeIndex + 1) / shifts.length) * 100}%` }}
-                  transition={{ duration: 0.5 }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="inline-flex p-1 bg-white/5 border border-white/10 rounded-xl mb-5">
+        <button
+          onClick={() => setView('before')}
+          className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+            !isAfter ? 'bg-white/10 text-white' : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          Before configuration
+        </button>
+        <button
+          onClick={() => setView('after')}
+          className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${
+            isAfter
+              ? 'bg-accent-indigo text-white shadow-[0_0_16px_rgba(99,102,241,0.4)]'
+              : 'text-slate-400 hover:text-white'
+          }`}
+        >
+          After configuration
+        </button>
       </div>
-    </section>
-  );
-};
 
-const Syllabus = () => {
-  const [activeTab, setActiveTab] = useState(0);
-
-  const syllabus = [
-    {
-      title: "Day 1",
-      subtitle: "Architecture & Efficiency",
-      meta: "Foundation Phase",
-      goal: "Equip participants to look at their day-to-day from an AI-first perspective and spot automation opportunities.",
-      description: "Learn to think of processes as input and output flows and connect systems together—essentially becoming builders rather than just users.",
-      outcomes: [
-        {
-          title: "Token Resource Management",
-          detail: "Mastering model selection and context window optimization within VS Code to eliminate quota exhaustion."
-        },
-        {
-          title: "Structural Logic Design",
-          detail: "Learning to transform manual, repetitive project management tasks into 'System Instructions' and 'Persistent Skills' that live within the AI's memory."
-        },
-        {
-          title: "Process Mapping & Use Case Selection",
-          detail: "Mapping internal project flows to identify high-impact use cases (such as Jira automation) for the hands-on session."
-        }
-      ]
-    },
-    {
-      title: "Day 2",
-      subtitle: "The Automation Lab",
-      meta: "Implementation Phase",
-      goal: "'Dirty hands' development. Take blueprints from Day 1 and build functional, autonomous PM assets directly in VS Code.",
-      description: "Functional development where strategy meets code to deliver a working 'Digital PMO' infrastructure.",
-      outcomes: [
-        {
-          title: "Autonomous Agent Implementation",
-          detail: "Building a functional AI agent that connects external data sources like Jira to automate roadmap mapping or status reporting."
-        },
-        {
-          title: "Secure Skill Configuration",
-          detail: "Hard-coding visual and logical standards into VS Code using secure configurations for production-ready internal tools."
-        },
-        {
-          title: "Scaling and Distribution",
-          detail: "Learning how to package and share 'Digital PMO' tools so they can be utilized across different teams and domains."
-        }
-      ]
-    }
-  ];
-
-  return (
-    <section id="syllabus" className="py-24 px-6 relative scroll-mt-[62px]">
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-16">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
-              <div className="w-2 h-2 rounded-full bg-white"></div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={view}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.2 }}
+        >
+          <div className="bg-[#0a0d12] border border-white/10 rounded-xl overflow-hidden">
+            <div className="flex items-center gap-2 px-4 py-2 border-b border-white/10 bg-white/[0.02]">
+              <div className="flex gap-1.5">
+                <div className="w-2.5 h-2.5 rounded-full bg-red-400/60" />
+                <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/60" />
+                <div className="w-2.5 h-2.5 rounded-full bg-green-400/60" />
+              </div>
+              <span className="text-xs text-slate-400 font-mono ml-2">api/subscribers.ts</span>
             </div>
-            <h2 className="text-xl font-bold uppercase tracking-widest text-white font-mono">The Curriculum</h2>
+            <pre className="p-5 font-mono text-sm text-slate-100 overflow-x-auto leading-relaxed">
+              <code>{isAfter ? MENTOR_AFTER_CODE : MENTOR_BEFORE_CODE}</code>
+            </pre>
           </div>
-          <h3 className="text-4xl font-extrabold text-white mb-6">The "Next-Gen PM" Intensive</h3>
-          <p className="text-lg text-slate-400 max-w-2xl">A structured sequence from foundational strategy to live automation tool delivery.</p>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Tabs Sidebar */}
-          <div className="lg:col-span-4 space-y-4">
-            {syllabus.map((day, i) => (
-              <button
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+            {(isAfter ? MENTOR_AFTER_NOTES : MENTOR_BEFORE_NOTES).map((note, i) => (
+              <div
                 key={i}
-                onClick={() => setActiveTab(i)}
-                className={`w-full p-8 rounded-2xl transition-all text-left border ${activeTab === i ? 'bg-white border-white text-bg-deep shadow-2xl scale-[1.02]' : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'}`}
+                className={`p-4 rounded-lg flex items-start gap-3 ${
+                  isAfter
+                    ? 'bg-accent-indigo/10 border border-accent-indigo/30'
+                    : 'bg-red-500/10 border border-red-500/30'
+                }`}
               >
-                <div className="text-xs font-black uppercase tracking-[0.2em] mb-2 opacity-60 font-mono">{day.meta}</div>
-                <div className="font-extrabold text-2xl mb-1">{day.title}</div>
-                <div className={`text-sm font-bold ${activeTab === i ? 'text-bg-deep/70' : 'text-slate-500'}`}>{day.subtitle}</div>
-              </button>
+                <span className={`font-bold flex-shrink-0 ${isAfter ? 'text-accent-indigo' : 'text-red-400'}`}>
+                  {isAfter ? '✓' : '✗'}
+                </span>
+                <span className="text-sm text-slate-100 leading-relaxed">{note}</span>
+              </div>
             ))}
-            
-            <div className="p-6 bg-accent-blue/10 border border-accent-blue/20 rounded-2xl mt-12">
-              <p className="text-[10px] font-bold text-accent-blue uppercase tracking-widest font-mono mb-4">Outlook</p>
-              <p className="text-xs text-slate-300 leading-relaxed italic">
-                "Day 1 builds the PM's strategy; Day 2 builds the PM's engine."
-              </p>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+
+      <p className="text-sm text-slate-400 italic mt-6 leading-relaxed">
+        In the workshop, mentors write a real <code className="text-accent-indigo font-mono text-xs bg-white/5 px-1 py-0.5 rounded">copilot-instructions.md</code> for one of their own repos and verify it shapes Copilot output by day's end.
+      </p>
+    </div>
+  );
+};
+
+type AccordionSectionKey = 'do' | 'leave' | 'change';
+type TrackCardProps = { t: TrackSummary };
+
+const TrackCard: React.FC<TrackCardProps> = ({ t }) => {
+  const [openSections, setOpenSections] = useState<Set<AccordionSectionKey>>(new Set());
+
+  const toggleSection = (key: AccordionSectionKey) =>
+    setOpenSections((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+
+  const isJr = t.accent === 'blue';
+  const border = isJr ? 'border-accent-blue/30' : 'border-accent-indigo/30';
+  const borderHover = isJr ? 'hover:border-accent-blue/50' : 'hover:border-accent-indigo/50';
+  const bgAccent = isJr ? 'bg-accent-blue' : 'bg-accent-indigo';
+  const bgSoft = isJr ? 'bg-accent-blue/10' : 'bg-accent-indigo/10';
+  const glow = isJr
+    ? 'shadow-[0_0_20px_rgba(59,130,246,0.4)]'
+    : 'shadow-[0_0_20px_rgba(99,102,241,0.4)]';
+  const textAccent = isJr ? 'text-accent-blue' : 'text-accent-indigo';
+
+  const sections: Array<{
+    key: AccordionSectionKey;
+    label: string;
+    icon: React.ReactNode;
+    items: string[];
+    iconAnimateRotate?: boolean;
+  }> = [
+    {
+      key: 'do',
+      label: 'What participants will do',
+      icon: <Wrench className="w-5 h-5" />,
+      items: t.whatTheyDo,
+      iconAnimateRotate: true,
+    },
+    {
+      key: 'leave',
+      label: 'What they leave with',
+      icon: <Package className="w-5 h-5" />,
+      items: t.whatTheyLeaveWith,
+    },
+    {
+      key: 'change',
+      label: 'Behavior change in week 1',
+      icon: <TrendingUp className="w-5 h-5" />,
+      items: t.behaviorChange,
+    },
+  ];
+
+  const openCount = openSections.size;
+
+  return (
+    <div className={`bg-white/5 border ${border} backdrop-blur-md rounded-3xl ${borderHover} transition-all flex flex-col overflow-hidden`}>
+      {/* Track header */}
+      <div className="flex items-center gap-3 p-7 border-b border-white/10">
+        <div className={`w-12 h-12 ${bgAccent} ${glow} rounded-xl flex items-center justify-center text-white font-bold`}>
+          {t.icon}
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className={`text-xs font-bold ${textAccent} uppercase tracking-[0.2em] font-mono`}>{t.label}</div>
+          <div className="text-white font-bold text-base leading-snug">{t.forWho}</div>
+        </div>
+        <div className="text-xs font-mono text-slate-400">{openCount}/3</div>
+      </div>
+
+      {/* Accordion sections */}
+      <div className="flex-1">
+        {sections.map((s) => {
+          const isOpen = openSections.has(s.key);
+          return (
+            <div key={s.key} className="border-b border-white/10 last:border-b-0">
+              <button
+                onClick={() => toggleSection(s.key)}
+                aria-expanded={isOpen}
+                className="w-full flex items-center gap-4 px-7 py-5 text-left hover:bg-white/[0.02] transition-colors"
+              >
+                <motion.div
+                  animate={{
+                    scale: isOpen ? 1.05 : 1,
+                  }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-all ${
+                    isOpen ? `${bgAccent} text-white ${glow}` : `${bgSoft} ${textAccent}`
+                  }`}
+                >
+                  <motion.div
+                    animate={s.iconAnimateRotate ? { rotate: isOpen ? 12 : 0 } : { y: isOpen ? -1 : 0 }}
+                    transition={{ type: 'spring', stiffness: 250, damping: 16 }}
+                  >
+                    {s.icon}
+                  </motion.div>
+                </motion.div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-base font-bold text-white leading-snug">{s.label}</div>
+                  <div className="text-xs text-slate-400 mt-0.5">
+                    {s.items.length} {s.items.length === 1 ? 'item' : 'items'}
+                  </div>
+                </div>
+                <motion.div
+                  animate={{ rotate: isOpen ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                  className={`flex-shrink-0 ${isOpen ? textAccent : 'text-slate-400'}`}
+                >
+                  <ChevronDown className="w-5 h-5" />
+                </motion.div>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    className="overflow-hidden"
+                  >
+                    <ul className="px-7 pb-6 pl-[5.25rem] space-y-2.5">
+                      {s.items.map((item, i) => (
+                        <li key={i} className="flex items-start gap-3 text-base text-slate-100 leading-relaxed">
+                          <span className={`mt-2 w-1.5 h-1.5 rounded-full ${bgAccent} flex-shrink-0`} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const Tracks = () => {
+  const [expanded, setExpanded] = useState<TrackKey | null>(null);
+
+  return (
+    <section id="tracks" className="py-24 px-6 relative scroll-mt-[62px]">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 font-mono mb-4">3 · The two tracks</div>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">Two tracks, one shared standard.</h2>
+          <p className="text-base md:text-lg text-slate-300 leading-relaxed">
+            Run them in parallel or sequentially. Tap any section to expand.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          {TRACK_SUMMARIES.map((t) => (
+            <TrackCard key={t.id} t={t} />
+          ))}
+        </div>
+
+        {/* Preview exercise picker */}
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex-1 text-center sm:text-left">
+              <div className="text-base font-bold text-white">Preview a sample exercise</div>
+              <div className="text-sm text-slate-400">A 30-second look at what participants actually do.</div>
+            </div>
+            <div className="flex gap-2">
+              {TRACK_SUMMARIES.map((t) => {
+                const isJr = t.accent === 'blue';
+                const isActive = expanded === t.id;
+                const activeStyle = isJr
+                  ? 'bg-accent-blue text-white shadow-[0_0_16px_rgba(59,130,246,0.4)]'
+                  : 'bg-accent-indigo text-white shadow-[0_0_16px_rgba(99,102,241,0.4)]';
+                const idleStyle = isJr
+                  ? 'bg-accent-blue/10 text-accent-blue border border-accent-blue/30 hover:bg-accent-blue/20'
+                  : 'bg-accent-indigo/10 text-accent-indigo border border-accent-indigo/30 hover:bg-accent-indigo/20';
+                return (
+                  <button
+                    key={t.id}
+                    onClick={() => setExpanded(isActive ? null : t.id)}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${isActive ? activeStyle : idleStyle}`}
+                  >
+                    {t.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
-
-          {/* Content Area */}
-          <div className="lg:col-span-8">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-8"
-              >
-                <div className="space-y-4">
-                  <h4 className="text-2xl font-bold text-white">{syllabus[activeTab].goal}</h4>
-                  <p className="text-slate-400 leading-relaxed">{syllabus[activeTab].description}</p>
-                </div>
-
-                <div className="space-y-4">
-                  <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] font-mono block">Learning Outcomes</span>
-                  {syllabus[activeTab].outcomes.map((outcome, j) => (
-                    <div 
-                      key={j} 
-                      className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-all flex gap-6"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white shrink-0 font-mono font-bold">
-                        0{j + 1}
-                      </div>
-                      <div>
-                        <h5 className="font-bold text-white mb-2">{outcome.title}</h5>
-                        <p className="text-sm text-slate-400 leading-relaxed">{outcome.detail}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
         </div>
+
+        {/* Expanded exercise panel */}
+        <AnimatePresence mode="wait">
+          {expanded && (
+            <motion.div
+              key={expanded}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.25 }}
+              className="mt-8"
+            >
+              {expanded === 'junior' ? <JuniorSampleExercise /> : <MentorSampleExercise />}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
 };
+
+type Spec = { label: string; value: string; note?: string };
+
+const LOGISTICS: Spec[] = [
+  { label: "Duration", value: "2 days total", note: "One day per track. Parallel or sequential." },
+  { label: "Cohort size", value: "12–20 per track", note: "Small enough for every participant to get attention." },
+  { label: "Format", value: "30% concept · 70% hands-on", note: "Real exercises in VS Code, not slide-staring." },
+  { label: "Prerequisites", value: "Daily VS Code + Copilot use", note: "Plus existing AT&T GitHub access." },
+  { label: "Tailoring", value: "Customized to your stack", note: "Exercises adapted to your repos in the scoping call." },
+];
+
+const Logistics = () => (
+  <section id="logistics" className="py-24 px-6 relative scroll-mt-[62px]">
+    <div className="max-w-5xl mx-auto">
+      <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 font-mono mb-4">4 · Format & logistics</div>
+        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">What you'd actually be procuring.</h2>
+        <p className="text-lg text-slate-300 leading-relaxed">
+          A spec sheet you can drop into a stakeholder review. Everything's negotiable in the scoping call — these are the defaults.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {LOGISTICS.map((s) => (
+          <div
+            key={s.label}
+            className="bg-white/[0.04] border border-white/10 rounded-2xl p-6 hover:border-white/20 transition-all"
+          >
+            <div className="text-xs font-bold text-accent-blue uppercase tracking-widest font-mono mb-2">{s.label}</div>
+            <div className="text-xl font-bold text-white mb-1">{s.value}</div>
+            {s.note && <div className="text-sm text-slate-300 leading-relaxed">{s.note}</div>}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
 
 const CourseMaterials = () => {
   const materials = [
     {
       icon: <FileText className="w-6 h-6" />,
-      title: "Workshop Presentation",
-      subtitle: "PDF · 16 slides",
-      description: "The complete workshop deck covering VS Code setup, context management, MCPs, and Skills. The foundation for building your AI-powered PM infrastructure.",
-      highlight: "Includes the core principle: Plan first, execute in phases.",
-      link: "./course-materials/VS_code_PM_ATT_6_7-5-2026.pdf",
+      title: "Pre-PR Verification Checklist",
+      subtitle: "PDF · Junior Track",
+      description: "A printable one-pager juniors keep next to the keyboard. Read-before-accept prompts, hallucination smell tests, security smell tests, and the questions a reviewer will ask before they ask them.",
+      highlight: "If you can't tick every box, the PR isn't ready.",
+      link: "./course-materials/pre-pr-checklist.pdf",
       linkText: "Download PDF",
       isDownload: true
     },
     {
       icon: <BookOpen className="w-6 h-6" />,
-      title: "Planning Skill Template",
-      subtitle: "Markdown · Reusable Template",
-      description: "A structured planning workflow you can adapt for any project. Defines vision, business logic, phased R&D plans, and deployment strategy.",
-      highlight: "The secret to smooth AI interactions: invest in planning upfront.",
-      link: "./course-materials/planning.md",
+      title: "copilot-instructions.md Template",
+      subtitle: "Markdown · Mentor Track",
+      description: "A starter .github/copilot-instructions.md tuned for AT&T conventions, plus prompt files and custom chat modes you can drop into any repo to anchor Copilot to your house style.",
+      highlight: "Configure once. Every junior on the repo benefits.",
+      link: "./course-materials/copilot-instructions.md",
       linkText: "View Template",
       isDownload: true
     },
     {
       icon: <Github className="w-6 h-6" />,
-      title: "Awesome AI Skills",
-      subtitle: "GitHub · Community Collection",
-      description: "A curated repository of production-ready AI Skills, resources, and tools. Find pre-built skills for automation, development, and workflow optimization.",
-      highlight: "Includes a Project Manager skill ready to use.",
+      title: "AT&T Copilot Playbook",
+      subtitle: "GitHub · Shared Repo",
+      description: "The artifact both tracks contribute to: do/don't list for Copilot Chat, the PR template with AI disclosure, the lint rules for AI smells, and a starter MCP server exposing internal docs.",
+      highlight: "One repo. One shared bar for AI-assisted code at AT&T.",
       link: "https://github.com/ComposioHQ/awesome-claude-skills",
       linkText: "Explore Repository",
       isDownload: false
@@ -699,16 +1301,11 @@ const CourseMaterials = () => {
   return (
     <section id="materials" className="py-24 px-6 relative scroll-mt-[62px]">
       <div className="max-w-5xl mx-auto">
-        <div className="mb-16 text-center">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-8 h-8 rounded-full border border-accent-blue/50 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-              <div className="w-2 h-2 rounded-full bg-accent-blue"></div>
-            </div>
-            <h2 className="text-xl font-bold uppercase tracking-widest text-accent-blue font-mono">Resources</h2>
-          </div>
-          <h3 className="text-4xl font-extrabold text-white mb-6">Course Materials</h3>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-            Everything you need to continue building after the workshop. Remember: <span className="text-white font-semibold">planning is the multiplier</span> — invest in it, and your AI interactions become dramatically smoother.
+        <div className="mb-16 text-center max-w-3xl mx-auto">
+          <div className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 font-mono mb-4">5 · Take-home artifacts</div>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">What participants take back to the team.</h2>
+          <p className="text-lg text-slate-300 leading-relaxed">
+            Real artifacts, not slide decks. Juniors leave with a printed checklist at the desk. Mentors leave with a configured repo. Together they form the team's shared standard for AI-assisted code.
           </p>
         </div>
 
@@ -728,12 +1325,12 @@ const CourseMaterials = () => {
                   {material.icon}
                 </div>
 
-                <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">{material.subtitle}</div>
-                <h4 className="text-xl font-bold text-white mb-3">{material.title}</h4>
-                <p className="text-sm text-slate-400 leading-relaxed mb-4 flex-grow">{material.description}</p>
+                <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 font-mono">{material.subtitle}</div>
+                <h4 className="text-xl font-bold text-white mb-3 leading-snug">{material.title}</h4>
+                <p className="text-base text-slate-300 leading-relaxed mb-5 flex-grow">{material.description}</p>
 
                 <div className="bg-accent-blue/5 border border-accent-blue/10 rounded-lg p-3 mb-6">
-                  <p className="text-xs text-accent-blue leading-relaxed italic">{material.highlight}</p>
+                  <p className="text-sm text-accent-blue leading-relaxed italic">{material.highlight}</p>
                 </div>
 
                 <a
@@ -752,244 +1349,10 @@ const CourseMaterials = () => {
           ))}
         </div>
 
-        <div className="mt-12 p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-md text-center">
-          <p className="text-slate-400 text-sm leading-relaxed">
-            <span className="text-white font-semibold">Pro tip:</span> Start with the Planning Template before diving into automation.
-            A clear plan means fewer iterations, less token consumption, and AI that actually delivers what you need.
+        <div className="mt-12 p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-md text-center max-w-3xl mx-auto">
+          <p className="text-slate-300 text-base leading-relaxed">
+            <span className="text-white font-semibold">Pro tip:</span> Mentors install the repo-level config before the junior cohort starts. By day one, every Copilot suggestion in the repo already knows your conventions — and juniors learn good habits faster.
           </p>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Progression = () => {
-  const steps = [
-    {
-      label: "Efficiency",
-      d1: { title: "Architecture", text: "Token & Model Optimization." },
-      d2: { title: "Stability", text: "Complex Apps, No Quota Hits." }
-    },
-    {
-      label: "Logic",
-      d1: { title: "Persistence", text: "Codifying Visual Standards." },
-      d2: { title: "Consistency", text: "Tools That Never Forget." }
-    },
-    {
-      label: "Strategy",
-      d1: { title: "Mapping", text: "Jira Data Flow Blueprints." },
-      d2: { title: "Automation", text: "Live, Autonomous API Tools." }
-    }
-  ];
-
-  return (
-    <section className="py-24 px-6 relative bg-white/2 overflow-hidden">
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="mb-16 text-center max-w-2xl mx-auto">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
-              <div className="w-2 h-2 rounded-full bg-white"></div>
-            </div>
-            <h2 className="text-xl font-bold uppercase tracking-widest text-white font-mono">The Progression</h2>
-          </div>
-          <h3 className="text-4xl font-extrabold text-white mt-4">Day 1 Strategy → Day 2 Engine</h3>
-          <p className="text-slate-400 mt-6 text-sm uppercase tracking-widest font-mono">How the foundation enables the execution</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {steps.map((step, i) => (
-            <div key={i} className="relative group">
-              <div className="absolute -inset-2 bg-gradient-to-b from-accent-blue/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-3xl blur-xl" />
-              <div className="relative border border-white/10 rounded-2xl overflow-hidden bg-bg-deep transition-all group-hover:border-white/20">
-                <div className="bg-white/5 px-6 py-3 border-b border-white/10 flex justify-between items-center">
-                  <span className="text-[10px] font-black text-accent-blue uppercase tracking-widest font-mono">{step.label}</span>
-                  <div className="w-1.5 h-1.5 rounded-full bg-accent-blue" />
-                </div>
-                <div className="p-6 space-y-6">
-                  <div>
-                    <div className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mb-1">Day 1: Blueprint</div>
-                    <div className="text-white font-bold">{step.d1.title}</div>
-                    <div className="text-[10px] text-slate-500 mt-1 uppercase italic tracking-tighter">{step.d1.text}</div>
-                  </div>
-                  <div className="flex justify-center">
-                    <ArrowRight className="w-4 h-4 text-white/10 rotate-90" />
-                  </div>
-                  <div>
-                    <div className="text-[8px] font-bold text-accent-blue uppercase tracking-widest mb-1">Day 2: Engine</div>
-                    <div className="text-white font-bold">{step.d2.title}</div>
-                    <div className="text-[10px] text-slate-500 mt-1 uppercase italic tracking-tighter">{step.d2.text}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-16 p-8 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-xl text-center">
-          <p className="text-white/60 text-lg leading-relaxed italic max-w-3xl mx-auto">
-            "Without the token management and 'Skill' definitions from the first day, the complex agents we build on Day 2 would be too expensive to run and would require constant manual correction."
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const ExcelAnimation = () => {
-  const [data, setData] = useState([
-    { id: '101', status: 'In Review', impact: 45, auto: 'No' },
-    { id: '102', status: 'Pending', impact: 12, auto: 'No' },
-    { id: '103', status: 'Draft', impact: 8, auto: 'No' },
-    { id: '104', status: 'Review', impact: 32, auto: 'No' },
-  ]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setData(prev => prev.map(row => ({
-        ...row,
-        status: 'Optimizing...',
-        auto: '...'
-      })));
-
-      setTimeout(() => {
-        setData([
-          { id: '101', status: 'Automated', impact: 98, auto: 'Yes' },
-          { id: '102', status: 'Automated', impact: 92, auto: 'Yes' },
-          { id: '103', status: 'Automated', impact: 85, auto: 'Yes' },
-          { id: '104', status: 'Automated', impact: 94, auto: 'Yes' },
-        ]);
-      }, 1000);
-
-      setTimeout(() => {
-        setData([
-          { id: '101', status: 'In Review', impact: 45, auto: 'No' },
-          { id: '102', status: 'Pending', impact: 12, auto: 'No' },
-          { id: '103', status: 'Draft', impact: 8, auto: 'No' },
-          { id: '104', status: 'Review', impact: 32, auto: 'No' },
-        ]);
-      }, 4000);
-
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="w-full bg-[#1e1e1e] border border-white/10 rounded-xl overflow-hidden shadow-2xl font-mono text-[10px]">
-      <div className="bg-[#2d2d2d] px-4 py-2 flex items-center justify-between border-b border-white/5">
-        <div className="flex gap-2">
-          <div className="w-2 h-2 rounded-full bg-red-400" />
-          <div className="w-2 h-2 rounded-full bg-yellow-400" />
-          <div className="w-2 h-2 rounded-full bg-green-400" />
-        </div>
-        <div className="text-white/40">pmo_dashboard.xlsx</div>
-      </div>
-      <table className="w-full">
-        <thead>
-          <tr className="bg-white/5 text-white/40">
-            <th className="p-3 text-left border-r border-b border-white/5">ID</th>
-            <th className="p-3 text-left border-r border-b border-white/5">Status</th>
-            <th className="p-3 text-left border-r border-b border-white/5">Score</th>
-            <th className="p-3 text-left border-b border-white/5">Skill</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row, i) => (
-            <tr key={i} className="text-slate-300">
-              <td className="p-3 border-r border-b border-white/5">{row.id}</td>
-              <td className="p-3 border-r border-b border-white/5">
-                <span className={`${row.status === 'Automated' ? 'text-accent-blue' : 'text-slate-500'}`}>
-                  {row.status}
-                </span>
-              </td>
-              <td className="p-3 border-r border-b border-white/5">
-                <div className="flex items-center gap-2">
-                  <div className="h-1 flex-1 bg-white/5 rounded-full overflow-hidden">
-                    <motion.div 
-                      className="h-full bg-accent-blue" 
-                      animate={{ width: `${row.impact}%` }} 
-                    />
-                  </div>
-                  <span>{row.impact}%</span>
-                </div>
-              </td>
-              <td className="p-3 border-b border-white/5 text-center">
-                <span className={row.auto === 'Yes' ? 'text-accent-blue' : 'text-slate-500'}>{row.auto}</span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-};
-
-const WhoItIsFor = () => {
-  return (
-    <section id="who" className="py-24 px-6 relative scroll-mt-[62px]">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="flex items-center gap-4 mb-4">
-              <div className="w-8 h-8 rounded-full border border-accent-blue/50 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-                <div className="w-2 h-2 rounded-full bg-accent-blue"></div>
-              </div>
-              <h2 className="text-xl font-bold uppercase tracking-widest text-accent-blue font-mono">Who It's For</h2>
-            </div>
-            <h3 className="text-4xl font-bold text-white leading-tight mb-8">Is This You?</h3>
-            <p className="text-xl text-slate-400 mb-10 leading-relaxed">
-              This workshop is for the Project Manager who has already moved past basic AI chat — and is now hitting the ceiling of what individual prompting can do.
-            </p>
-            
-            <div className="space-y-6">
-              {[
-                "You're technically proficient with AI tools and use them in your daily workflow",
-                "You manage complex projects across systems including Jira",
-                "You're rebuilding the same logic every AI session and losing time because of it",
-                "You work in VS Code, or are ready to adopt it as your primary workspace"
-              ].map((item, i) => (
-                <div key={i} className="flex items-start gap-4 group">
-                  <div className="mt-1 w-6 h-6 flex-shrink-0 bg-accent-blue/10 border border-accent-blue/20 rounded-lg flex items-center justify-center text-accent-blue transition-all group-hover:scale-110 group-hover:bg-accent-blue/20">
-                    <Check className="w-4 h-4" />
-                  </div>
-                  <span className="text-slate-200 font-medium">{item}</span>
-                </div>
-              ))}
-              <div className="flex items-start gap-4 pt-4 border-t border-white/5">
-                <div className="mt-1 w-6 h-6 flex-shrink-0 bg-white/5 rounded-lg flex items-center justify-center text-slate-600">
-                  <X className="w-4 h-4" />
-                </div>
-                <span className="text-slate-600 font-medium italic">This is not an introduction to AI — the fundamentals are skipped entirely.</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="aspect-square bg-white/5 backdrop-blur-md rounded-3xl border border-white/10 flex items-center justify-center p-8 lg:p-12 overflow-hidden shadow-3xl">
-              <div className="w-full">
-                <ExcelAnimation />
-                <div className="mt-6 space-y-3">
-                  {[1, 2].map(i => (
-                    <div key={i} className={`h-8 bg-white/5 rounded-lg border border-white/10 flex items-center px-4 gap-4 animate-pulse opacity-40`} style={{ animationDelay: `${i * 0.2}s` }}>
-                      <div className="w-3 h-3 bg-accent-blue/20 rounded" />
-                      <div className="h-1.5 flex-1 bg-white/10 rounded" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Atmospheric blob inside the card */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-accent-blue/15 rounded-full blur-[80px] pointer-events-none" />
-            </div>
-            
-            {/* Float accent */}
-            <div className="absolute -bottom-8 -left-8 p-6 bg-slate-900/80 shadow-2xl rounded-2xl border border-white/10 flex items-center gap-4 max-w-[240px] backdrop-blur-xl">
-              <div className="w-12 h-12 bg-accent-blue rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-[0_0_20px_rgba(59,130,246,0.5)]">PM</div>
-              <div className="text-[9px] text-white leading-tight font-mono uppercase tracking-[0.2em]">
-                <span className="block font-bold mb-1">Automation ready</span>
-                <span className="text-accent-blue">Digital PMO</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1013,12 +1376,12 @@ const AboutInstructor = () => {
             />
           </div>
           <h3 className="text-2xl font-extrabold mb-1 bg-clip-text bg-gradient-to-r from-white to-slate-400 text-transparent">Avishay Meron</h3>
-          <p className="text-slate-500 font-bold text-[10px] uppercase tracking-widest font-mono mb-6">CEO & Founder, AM Consulting</p>
-          <a 
-            href="https://www.linkedin.com/in/avishay-meron/" 
-            target="_blank" 
+          <p className="text-slate-300 font-bold text-xs uppercase tracking-widest font-mono mb-6">CEO & Founder, AM Consulting</p>
+          <a
+            href="https://www.linkedin.com/in/avishay-meron/"
+            target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-white transition-all bg-white/5 border border-white/10 px-5 py-2.5 rounded-lg uppercase tracking-widest font-mono hover:bg-white/10"
+            className="flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-white transition-all bg-white/5 border border-white/10 px-5 py-2.5 rounded-lg uppercase tracking-widest font-mono hover:bg-white/10"
           >
             <Linkedin className="w-4 h-4 text-accent-blue" />
             LinkedIn
@@ -1026,22 +1389,17 @@ const AboutInstructor = () => {
         </div>
 
         <div className="flex-1">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center">
-              <div className="w-2 h-2 rounded-full bg-white"></div>
-            </div>
-            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-500 font-mono">Your Facilitator</h2>
-          </div>
-          
-          <p className="text-lg text-slate-400 leading-relaxed mb-8">
+          <div className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400 font-mono mb-4">Your Facilitator</div>
+
+          <p className="text-lg text-slate-300 leading-relaxed mb-6">
             Avishay Meron has been "taming" Artificial Intelligence for over a decade, bringing rich and unique experience to the forefront of technology. As the CEO and Founder of AM Consulting, Avishay guides organizations through the adoption and implementation of AI solutions.
           </p>
-          <p className="text-lg text-slate-400 leading-relaxed mb-8">
+          <p className="text-lg text-slate-300 leading-relaxed mb-8">
             With over 10 patents in the field of AI, he specializes in making complex AI concepts accessible to any audience, transforming technology into a practical everyday work partner.
           </p>
-          <a 
+          <a
             href={MAILTO_LINK}
-            className="inline-flex items-center gap-2 text-accent-blue hover:text-white font-bold transition-all group uppercase text-xs tracking-widest font-mono"
+            className="inline-flex items-center gap-2 text-accent-blue hover:text-white font-bold transition-all group text-sm tracking-wide"
           >
             Request a tailored keynote <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
@@ -1055,40 +1413,39 @@ const CTA = () => {
   return (
     <section className="py-32 px-6 bg-transparent relative overflow-hidden border-t border-white/5">
       <div className="max-w-4xl mx-auto text-center relative z-10">
-        <div className="flex items-center justify-center gap-4 mb-8">
-          <div className="w-px h-12 bg-gradient-to-t from-accent-blue to-transparent"></div>
-          <span className="text-[10px] font-bold text-accent-blue uppercase tracking-[0.3em] font-mono">Request Access</span>
-          <div className="w-px h-12 bg-gradient-to-t from-accent-blue to-transparent"></div>
-        </div>
-        
-        <h2 className="text-[clamp(2.6rem,5vw,4rem)] font-extrabold leading-tight mb-8 text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-slate-500">
-          Build Your AI Engine.
+        <div className="text-xs font-bold uppercase tracking-[0.3em] text-accent-blue font-mono mb-6">Next Step</div>
+
+        <h2 className="text-[clamp(2.2rem,4.8vw,3.6rem)] font-extrabold leading-tight mb-6 text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-slate-400">
+          Book a 30-minute scoping call.
         </h2>
-        <p className="text-xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed">
-          Two focused half-days. One working AI infrastructure. Built by you, in VS Code, ready to deploy.
+        <p className="text-lg md:text-xl text-slate-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+          Bring your survey findings. We'll map them to specific exercises, propose dates, and send a tailored proposal within 48 hours.
         </p>
-        
-        <div className="flex flex-col items-center gap-8">
-          <a 
+
+        <div className="flex flex-col items-center gap-5">
+          <a
             href={MAILTO_LINK}
-            className="bg-white text-bg-deep px-10 py-5 rounded-2xl font-extrabold text-lg flex items-center gap-3 transition-all shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.25)] active:scale-95 uppercase tracking-widest font-mono"
+            className="bg-white text-bg-deep px-10 py-5 rounded-2xl font-extrabold text-lg flex items-center gap-3 transition-all shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.25)] active:scale-95"
           >
-            Request Training <ArrowRight className="w-6 h-6" />
+            Book a scoping call <ArrowRight className="w-6 h-6" />
           </a>
+          <p className="text-sm text-slate-400 max-w-xl mx-auto leading-relaxed">
+            On the call: 10 min on your survey findings · 15 min walking your stakeholders through how the workshop maps · 5 min on dates and customization. You leave with a written proposal.
+          </p>
         </div>
 
-        <div className="mt-24 flex flex-wrap justify-center gap-12 text-xs text-slate-500 font-bold uppercase tracking-[0.2em] font-mono">
-          <div className="flex flex-col items-center gap-3">
-             <span className="text-slate-400">Dates</span>
-             <span className="text-slate-200">May 6 – 7, 2026</span>
+        <div className="mt-24 grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-2xl mx-auto">
+          <div className="flex flex-col items-center gap-2">
+             <span className="text-xs text-slate-400 uppercase tracking-[0.2em] font-bold font-mono">Proposal turnaround</span>
+             <span className="text-slate-100 font-bold">48 hours</span>
           </div>
-          <div className="flex flex-col items-center gap-3">
-             <span className="text-slate-400">Environment</span>
-             <span className="text-slate-200">VS Code</span>
+          <div className="flex flex-col items-center gap-2">
+             <span className="text-xs text-slate-400 uppercase tracking-[0.2em] font-bold font-mono">Stack</span>
+             <span className="text-slate-100 font-bold">VS Code + Copilot</span>
           </div>
-          <div className="flex flex-col items-center gap-3">
-             <span className="text-slate-400">Type</span>
-             <span className="text-slate-200">AT&T Internal Use</span>
+          <div className="flex flex-col items-center gap-2">
+             <span className="text-xs text-slate-400 uppercase tracking-[0.2em] font-bold font-mono">Format</span>
+             <span className="text-slate-100 font-bold">AT&T Internal</span>
           </div>
         </div>
       </div>
@@ -1151,12 +1508,12 @@ export default function App() {
       <div className="relative z-[60] bg-white text-bg-deep py-2 px-6 overflow-hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-3">
           <div className="w-1.5 h-1.5 rounded-full bg-accent-blue animate-pulse" />
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] font-mono whitespace-nowrap">
-            Exclusive Session: Project Managers Only
+          <p className="text-[11px] font-black uppercase tracking-[0.2em] font-mono whitespace-nowrap">
+            Workshop Brief · For AT&T Learning & Development
           </p>
           <div className="hidden sm:block h-px w-8 bg-bg-deep/10" />
-          <p className="hidden sm:block text-[9px] font-bold uppercase tracking-widest font-mono opacity-60">
-            AT&T Digital PMO Strategy Workshop 2026
+          <p className="hidden sm:block text-[10px] font-bold uppercase tracking-widest font-mono opacity-60">
+            AI-Assisted Engineering · VS Code + Copilot · 2026
           </p>
         </div>
         {/* Subtle diagonal texture */}
@@ -1166,16 +1523,15 @@ export default function App() {
       {/* Global Atmospheric Elements */}
       <div className="fixed top-[-10%] right-[-10%] w-[500px] h-[500px] bg-accent-blue/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
       <div className="fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-accent-indigo/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
-      
+
       <Navbar />
       <main className="relative z-10">
         <Hero />
-        <PainPoints />
-        <ThreeShifts />
-        <Syllabus />
+        <Findings />
+        <FindingsMap />
+        <Tracks />
+        <Logistics />
         <CourseMaterials />
-        <Progression />
-        <WhoItIsFor />
         <AboutInstructor />
         <CTA />
       </main>
